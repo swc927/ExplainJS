@@ -86,7 +86,7 @@ resetPreview();
 
 function runInSandbox(js){
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:system-ui;padding:12px}button{font-size:16px;padding:8px 12px}</style></head><body><div id="app"></div><script>try{${js}\n}catch(e){document.body.innerHTML='<pre style="color:red">'+e.toString()+'</pre>';}<\/script></body></html>`;
-  els.preview.srcdoc = html;
+  els.preview.srcdoc = html.replace("<head>", `<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">`);
 }
 
 function tokenHints(line){
